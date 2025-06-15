@@ -1,0 +1,80 @@
+require('dotenv').config()
+const express = require ('express');
+const cors = require ('cors');
+
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+
+const app = express();
+ const port = process.env.PORT || 3000;
+
+ app.use(cors());
+ app.use(express.json())
+ 
+
+ 
+const uri = `mongodb+srv://${process.env.DB_NAME}:${process.env.DB_PASS}@cluster0.olg8f57.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+
+// Create a MongoClient with a MongoClientOptions object to set the Stable API version
+const client = new MongoClient(uri, {
+  serverApi: {
+    version: ServerApiVersion.v1,
+    strict: true,
+    deprecationErrors: true,
+  }
+});
+
+async function run() {
+  try {
+   
+    // await client.connect(); // Connect the client to the server	(optional starting in v4.7)
+    await client.connect();
+    
+    
+    const serviceCollection = client.db('Service-Lagbe').collection('services')
+
+    app.post('/services',async (req,res)=>{
+        const createdServices = req.body;
+        const result = await serviceCollection.insertOne(createdServices);
+        res.send(result)
+    })
+
+    app.get('/services', async (req, res) => {
+  const services = await serviceCollection.find().toArray();
+  res.send(services);
+});
+app.put('/groups/:id',async (req,res)=>{
+  const id = req.params.id;
+  const query = {_id: new ObjectId(id)};
+  const option = {upsert:true}
+  const updatedGroup =req.body
+  const updateDoc ={
+    $set:updatedGroup
+  }
+  const result = await groupCollection.updateOne(query,updateDoc,option)
+  res.send(result)
+})
+
+app.delete('/groups/:id',async (req,res)=>{
+    const id = req.params.id;
+    const query = {_id: new ObjectId( id)};
+    const result = await groupCollection.deleteOne(query);
+res.send(result)
+    
+})
+  } 
+  finally {
+   
+  }
+}
+run().catch(console.dir);
+
+
+
+app.get('/',(req,res) =>{
+res.send ('group server started')
+})
+
+
+ app.listen(port,()=>{
+    console.log(`service server running on port ${port}`)
+ })
