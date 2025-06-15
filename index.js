@@ -31,16 +31,21 @@ async function run() {
     
     
     const serviceCollection = client.db('Service-Lagbe').collection('services')
+    const bookingCollection = client.db('Service-Lagbe').collection('bookings')
 
-    app.post('/services',async (req,res)=>{
-        const createdServices = req.body;
-        const result = await serviceCollection.insertOne(createdServices);
+    app.post('/bookings',async (req,res)=>{
+        const bookedServices = req.body;
+        const result = await bookingCollection.insertOne(bookedServices);
         res.send(result)
     })
 
     app.get('/services', async (req, res) => {
   const services = await serviceCollection.find().toArray();
   res.send(services);
+});
+    app.get('/bookings', async (req, res) => {
+  const allBookings = await bookingCollection.find().toArray();
+  res.send(allBookings);
 });
 app.put('/groups/:id',async (req,res)=>{
   const id = req.params.id;
