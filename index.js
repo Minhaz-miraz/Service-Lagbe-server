@@ -52,7 +52,7 @@ async function run() {
   const allBookings = await bookingCollection.find().toArray();
   res.send(allBookings);
 });
-app.put('/groups/:id',async (req,res)=>{
+app.put('/bookings/:id',async (req,res)=>{
   const id = req.params.id;
   const query = {_id: new ObjectId(id)};
   const option = {upsert:true}
@@ -60,7 +60,7 @@ app.put('/groups/:id',async (req,res)=>{
   const updateDoc ={
     $set:updatedGroup
   }
-  const result = await groupCollection.updateOne(query,updateDoc,option)
+  const result = await bookingCollection.updateOne(query,updateDoc,option)
   res.send(result)
 })
 
