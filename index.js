@@ -38,6 +38,11 @@ async function run() {
         const result = await bookingCollection.insertOne(bookedServices);
         res.send(result)
     })
+    app.post('/services',async (req,res)=>{
+        const createdServices = req.body;
+        const result = await serviceCollection.insertOne(createdServices);
+        res.send(result)
+    })
 
     app.get('/services', async (req, res) => {
   const services = await serviceCollection.find().toArray();
@@ -59,10 +64,11 @@ app.put('/groups/:id',async (req,res)=>{
   res.send(result)
 })
 
-app.delete('/groups/:id',async (req,res)=>{
+app.delete('/services/:id',async (req,res)=>{
     const id = req.params.id;
+    console.log(id)
     const query = {_id: new ObjectId( id)};
-    const result = await groupCollection.deleteOne(query);
+    const result = await serviceCollection.deleteOne(query);
 res.send(result)
     
 })
