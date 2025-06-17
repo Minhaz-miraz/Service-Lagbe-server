@@ -9,7 +9,8 @@ const app = express();
 
  app.use(cors());
  app.use(express.json())
- 
+
+
 
  
 const uri = `mongodb+srv://${process.env.DB_NAME}:${process.env.DB_PASS}@cluster0.olg8f57.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
@@ -22,6 +23,15 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   }
 });
+ const verifyFirebaseToken =async (req,res,next)=>{
+  const authHeader=req.headers?.authorization;
+  if(!authHeader || !authHeader.startsWith('Bearer')){
+    return res.status(401).send({message:'unauthorized'})
+  }
+  const token = authHeader.spilt(' ')[1];
+  console.log(token)
+  next()
+ }
 
 async function run() {
   try {
@@ -44,10 +54,12 @@ async function run() {
         res.send(result)
     })
 
-    app.get('/services', async (req, res) => {
+    app.get('/services',verifyFirebaseToken, async (req, res) => {
+      console.log(req.headers)
   const services = await serviceCollection.find().toArray();
   res.send(services);
 });
+   
     app.get('/bookings', async (req, res) => {
   const allBookings = await bookingCollection.find().toArray();
   res.send(allBookings);
