@@ -63,12 +63,12 @@ async function run() {
       }
     });
    
-    app.get('/bookings', verifyFirebaseToken, async (req, res) => {
-      const allBookings = await bookingCollection.find().toArray();
-      res.send(allBookings);
-    });
+    app.get('/bookings', async (req, res) => {
+  const allBookings = await bookingCollection.find().toArray();
+  res.send(allBookings);
+});
 
-    app.put('/bookings/:id', verifyFirebaseToken, async (req, res) => {
+    app.put('/services/:id', verifyFirebaseToken, async (req, res) => {
       const id = req.params.id;
       const query = {_id: new ObjectId(id)};
       const option = {upsert: true}
@@ -76,7 +76,7 @@ async function run() {
       const updateDoc = {
         $set: updatedGroup
       }
-      const result = await bookingCollection.updateOne(query, updateDoc, option)
+      const result = await serviceCollection.updateOne(query, updateDoc, option)
       res.send(result)
     })
 
