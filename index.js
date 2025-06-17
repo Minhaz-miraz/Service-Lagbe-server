@@ -34,7 +34,7 @@ const verifyFirebaseToken = async (req, res, next) => {
 
 async function run() {
   try {
-    await client.connect();
+    
     
     const serviceCollection = client.db('Service-Lagbe').collection('services')
     const bookingCollection = client.db('Service-Lagbe').collection('bookings')
